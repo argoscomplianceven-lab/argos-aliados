@@ -1,55 +1,91 @@
-﻿const campo = id => document.getElementById(id);
-const dinero = valor => "US$ " + valor.toLocaleString("es-VE", {maximumFractionDigits: 2});
-
-function iniciar({porcentaje, mensualidad, aseguradora, general}) {
-  const seguros = campo("seguros");
-  const otros = campo("otros");
-  campo("condiciones").textContent = "Por cada cliente referido con contrato activo, la comisión es del " +
-    porcentaje + " % de la facturación mensual sin impuestos. Con un plan de " + dinero(mensualidad) +
-    " al mes, corresponden " + dinero(mensualidad * porcentaje / 100) + " mensuales por cliente.";
-  campo("tarifas").textContent = "Por instalación se reconocen " + dinero(aseguradora) +
-    " por aseguradora y " + dinero(general) + " por cada una de las demás empresas.";
-
-  function actualizar() {
-    const valido = [seguros, otros].every(control => control.validity.valid && control.value !== "");
-    const cantidad = seguros.valueAsNumber + otros.valueAsNumber;
-    const mes = cantidad * mensualidad * porcentaje / 100;
-    const alta = seguros.valueAsNumber * aseguradora + otros.valueAsNumber * general;
-    const importes = {mes, anual: mes * 12, alta, total: mes * 12 + alta};
-    for (const [id, valor] of Object.entries(importes)) {
-      campo(id).textContent = valido ? dinero(valor) : "—";
+﻿const moneda = cantidad => new Intl.NumberFormat("es-VE", {
+  style: "currency", currency: "USD", maximumFractionDigits: 0
+}).format(cantidad);
+function enlazarCalculadora() {
+  const controles = ["clientes", "mensualidad", "altas-seguros", "altas-otros"].map(id => document.getElementById(id));
+  const [clientes, mensualidad, seguros, otros] = controles;
+  const actualizar = () => {
+    const valores = controles.map(campo => campo.valueAsNumber);
+    const validos = controles.every(campo => campo.value !== "" && campo.validity.valid) &&
+      valores.every(valor => Number.isFinite(valor) && Number.isInteger(valor));
+    if (!validos) {
+      ["comision-mes", "comision-anual", "comision-altas", "comision-total"].forEach(id => {
+        document.getElementById(id).textContent = "Revise los valores";
+      });
+      return;
     }
-    campo("aviso").hidden = valido;
-    campo("aviso").textContent = "Ingrese cantidades enteras entre 0 y 999 en ambos campos.";
-  }
-
-  seguros.oninput = otros.oninput = actualizar;
-  campo("reiniciar").onclick = () => {
-    seguros.value = seguros.defaultValue;
-    otros.value = otros.defaultValue;
-    actualizar();
+    const recurrente = clientes.valueAsNumber * mensualidad.valueAsNumber * 0.3;
+    const instalacion = seguros.valueAsNumber * 300 + otros.valueAsNumber * 150;
+    document.getElementById("comision-mes").textContent = moneda(recurrente);
+    document.getElementById("comision-anual").textContent = moneda(recurrente * 12);
+    document.getElementById("comision-altas").textContent = moneda(instalacion);
+    document.getElementById("comision-total").textContent = moneda(recurrente * 12 + instalacion);
   };
+  controles.forEach(campo => campo.addEventListener("input", actualizar));
   actualizar();
-  campo("simulador").hidden = false;
 }
 
-async function abrirInvitacion() {
-  const codigo = new URLSearchParams(location.hash.slice(1)).get("acceso");
-  if (!codigo) return;
-  const bytes = texto => Uint8Array.from(atob(texto), letra => letra.charCodeAt(0));
-  const clave = await crypto.subtle.importKey("raw", bytes(codigo), "AES-GCM", false, ["decrypt"]);
-  const datos = bytes("fRkvKSL7iX+dM2mfceGPoEHLFsf0DS9tSGO9Ix9EYmI7cMK4mrAVk6up9hhBHaeMKzgt5zHWrhplghP9mLSHJKkUMpB6OshN6CRoeh7SzYwI39mj6AAqSlXypSbR1SI=");
-  const contenido = await crypto.subtle.decrypt(
-    {name: "AES-GCM", iv: datos.slice(0, 12)}, clave, datos.slice(12)
-  );
-  iniciar(JSON.parse(new TextDecoder().decode(contenido)));
-  for (const enlace of document.querySelectorAll('a[href^="#"]')) {
-    enlace.onclick = evento => {
-      evento.preventDefault();
-      document.querySelector(enlace.hash).scrollIntoView();
+function enlazarFormulario() {
+  const formulario = document.getElementById("perfil");
+  formulario.addEventListener("submit", evento => {
+    evento.preventDefault();
+    if (!formulario.reportValidity()) return;
+    const perfiles = [...formulario.querySelectorAll('input[name="perfil"]:checked')];
+    if (!perfiles.length) {
+      document.getElementById("estado").textContent = "Seleccione al menos un perfil profesional.";
+      return;
+    }
+    if (formulario.elements["sitio-web"].value) return;
+    const datos = new FormData(formulario);
+    const solicitud = {
+      nombre: datos.get("nombre").trim(),
+      correo: datos.get("correo").trim(),
+      telefono: datos.get("telefono").trim(),
+      organizacion: datos.get("organizacion").trim(),
+      perfil: perfiles.map(campo => campo.value),
+      sector: datos.get("sector"),
+      contactos: datos.get("contactos"),
+      potencial: datos.get("potencial"),
+      interes: datos.get("interes"),
+      consentimiento: true,
+      origen: "diagnostico-aliados-argos"
     };
-  }
+    const mensaje = [
+      "Diagnóstico de aliado Argos",
+      "",
+      "Nombre: " + solicitud.nombre,
+      "Correo: " + solicitud.correo,
+      "Teléfono: " + solicitud.telefono,
+      "Organización: " + (solicitud.organizacion || "No indicada"),
+      "Perfil: " + solicitud.perfil.join(", "),
+      "Sector: " + solicitud.sector,
+      "Relación habitual: " + solicitud.contactos,
+      "Organizaciones interesadas potenciales: " + solicitud.potencial,
+      "Interés: " + solicitud.interes,
+      "Consentimiento de contacto: Sí"
+    ].join("\n");
+    document.getElementById("estado").textContent =
+      "Diagnóstico listo. Se abrirá WhatsApp para enviarlo a Argos. También puede copiarlo si WhatsApp no está disponible.";
+    const enlace = document.createElement("a");
+    enlace.className = "boton";
+    enlace.href = "https://wa.me/584241250468?text=" + encodeURIComponent(mensaje);
+    enlace.target = "_blank";
+    enlace.rel = "noreferrer";
+    enlace.textContent = "Enviar diagnóstico por WhatsApp";
+    enlace.setAttribute("aria-label", "Enviar su diagnóstico de aliado a Argos por WhatsApp");
+    const contenedor = document.getElementById("estado");
+    contenedor.append(document.createElement("br"), enlace);
+    const copia = document.createElement("button");
+    copia.type = "button";
+    copia.className = "boton secundario";
+    copia.textContent = "Copiar datos";
+    copia.onclick = async () => {
+      await navigator.clipboard.writeText(mensaje);
+      copia.textContent = "Datos copiados";
+    };
+    contenedor.append(" ", copia);
+    enlace.focus();
+  });
 }
-abrirInvitacion().catch(() => {
-  campo("aviso").textContent = "Revise que el enlace de invitación esté completo o pida uno nuevo a Rafael.";
-});
+enlazarCalculadora();
+enlazarFormulario();
