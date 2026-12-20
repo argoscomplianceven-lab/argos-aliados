@@ -155,7 +155,7 @@ footer {
 .video-argos {
   display: block;
   justify-self: center;
-  width: min(100%, 350px, 40vh);
+  width: min(100%, 410px, 45vh);
   aspect-ratio: 9 / 16;
   border-radius: 14px;
   border: 1px solid var(--line);
@@ -165,7 +165,7 @@ footer {
 @media (max-width: 800px) {
   .video-argos {
     grid-row: 1;
-    width: min(100%, 32svh, 310px);
+    width: min(100%, 360px, 38svh);
   }
   .portada {padding-top: 18px; gap: 24px}
 }
