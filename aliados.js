@@ -1,19 +1,33 @@
 function enlazarCalculadora() {
-  const ids = ["clientes", "mensualidad", "altas-seguros", "altas-otros"];
+  const ids = ["clientes", "mensualidad", "instalaciones", "altas-seguros"];
   const controles = ids.map(id => document.getElementById(id));
+  const [cartera, tarifa, nuevas, seguros] = controles;
+  const desglose = document.getElementById("desglose");
   const moneda = cantidad => new Intl.NumberFormat("es-VE", {
     style: "currency", currency: "USD", maximumFractionDigits: 0
   }).format(cantidad);
 
   function actualizar() {
+    nuevas.max = cartera.validity.valid && cartera.value ? cartera.value : "0";
+    const incluir = nuevas.valueAsNumber > 0;
+    document.getElementById("tipo-instalacion").style.display = incluir ? "block" : "none";
+    if (!incluir) seguros.value = "0";
+    seguros.max = incluir ? nuevas.value : "0";
     const completos = controles.every(campo => campo.value !== "" && campo.validity.valid);
-    const [clientes, mensualidad, altasSeguros, altasOtros] = controles.map(campo => campo.valueAsNumber);
     const idsResultado = ["comision-mes", "comision-anual", "comision-altas", "comision-total"];
     if (!completos) {
+      desglose.textContent = nuevas.validity.rangeOverflow ? "Las instalaciones no pueden superar el número de clientes." :
+        seguros.validity.rangeOverflow ? "Revise cuántas instalaciones corresponden a Compañías de Seguros." : "Revise los valores ingresados.";
       idsResultado.forEach(id => document.getElementById(id).textContent = "Revise los valores");
       return;
     }
-    const mensual = clientes * mensualidad * .3;
+    const mensual = cartera.valueAsNumber * tarifa.valueAsNumber * .3;
+    const altasSeguros = seguros.valueAsNumber;
+    const altasOtros = nuevas.valueAsNumber - altasSeguros;
+    desglose.textContent = incluir ? [
+      altasSeguros && altasSeguros + " × US$ 300 (Compañías de Seguros)",
+      altasOtros && altasOtros + " × US$ 150 (demás empresas)"
+    ].filter(Boolean).join(" + ") : "";
     const instalaciones = altasSeguros * 300 + altasOtros * 150;
     [mensual, mensual * 12, instalaciones, mensual * 12 + instalaciones].forEach((valor, indice) => {
       document.getElementById(idsResultado[indice]).textContent = moneda(valor);
