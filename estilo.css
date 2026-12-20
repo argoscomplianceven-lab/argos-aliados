@@ -18,8 +18,8 @@ h3{font-size:22px;line-height:1.3;color:var(--navy);margin:0 0 12px}p{margin:0 0
 .boton,button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:52px;padding:14px 20px;border:1px solid var(--navy);background:var(--navy);color:white;text-decoration:none;font:600 14px Poppins,sans-serif;cursor:pointer}
 .boton:hover,button:hover{background:var(--deep)}.microcopy{font-size:13px;color:var(--muted);margin-top:16px}
 .modelo .seccion-titulo{max-width:770px}.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,60px);margin:48px 0 24px}
-.pasos article{border-top:2px solid var(--navy);padding-top:16px}.paso{font:500 15px Plex,monospace;color:var(--gold-ink)}
-.pasos h3{margin-top:31px}.pasos p{color:var(--muted);font-size:15px}
+.pasos article{border-top:2px solid var(--navy);padding-top:16px}
+.pasos h3{margin-top:4px}.pasos p{color:var(--muted);font-size:15px}
 .nota{font-size:13px;line-height:1.6;color:var(--muted);max-width:82ch}
 .economia{background:var(--mist);padding:clamp(48px,7vw,82px) clamp(22px,5vw,62px);margin:0 calc(clamp(22px,5vw,62px)*-1)}
 .economia-cabecera{max-width:760px}.economia-cabecera>p:last-child{color:var(--muted)}
@@ -48,30 +48,19 @@ legend{padding:0 0 14px;color:var(--navy);font-size:14px;font-weight:600}
 .opciones input,.consentimiento input{width:18px;height:18px;min-height:18px;margin:2px 0 0;accent-color:var(--navy);flex:none}
 .consentimiento{font-size:13px;line-height:1.55}.trampa{position:absolute;left:-10000px}
 button.boton{width:fit-content}.nota{margin:0}
-#estado{font-size:14px}.cierre{background:var(--deep);color:white;margin:35px calc(clamp(22px,5vw,76px)*-1) 0;padding:clamp(42px,7vw,86px) clamp(22px,5vw,76px);display:grid;grid-template-columns:170px 1fr;gap:clamp(28px,5vw,62px);align-items:center}
-.cierre img{width:160px}.cierre h2{color:white}.cierre .eyebrow{color:#d8b461}.boton.claro{background:white;border-color:white;color:var(--navy)}
-footer{max-width:1240px;margin:auto;padding:22px clamp(22px,5vw,76px);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:13px}
+#estado{font-size:14px}
+
+
 @media(max-width:800px){
 header{padding:16px 21px}header img{width:185px}.nav-link{font-size:12px}
 main{padding:0 22px}.portada{grid-template-columns:1fr;gap:32px;min-height:auto;padding:54px 0}
 .pasos,.economia-grid,.diagnostico{grid-template-columns:1fr;gap:34px}.pasos{margin-top:32px}
 .economia{margin:0 -22px;padding:54px 22px}.diagnostico-intro{position:static}
-.campos-dos,.opciones{grid-template-columns:1fr}.cierre{grid-template-columns:1fr;gap:25px;margin-left:-22px;margin-right:-22px;padding:44px 22px}
-.cierre img{width:145px}footer{padding:20px 22px;flex-wrap:wrap}
+.campos-dos,.opciones{grid-template-columns:1fr}
+
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Jerarquía más editorial para la propuesta de ingreso recurrente. */
-.cierre{grid-template-columns:190px 1fr}
-.cierre img{display:block;width:184px;height:auto}
-footer{align-items:center}
-.marca-pie{display:inline-flex;align-items:center}
-.marca-pie img{display:block;width:175px;height:auto}
-footer span:nth-child(2){font-weight:600;color:var(--navy)}
-@media(max-width:800px){
-.cierre img{width:165px}
-.marca-pie img{width:150px}
-}
 .portada {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
@@ -128,11 +117,37 @@ footer span:nth-child(2){font-weight:600;color:var(--navy)}
 }
 .ejemplo a {color: white; font-size: 14px; font-weight: 600}
 @media (max-width: 800px) {
-  .portada, .cierre {grid-template-columns: minmax(0, 1fr)}
   .portada {padding-block: 32px}
   .portada h1 {font-size: clamp(30px, 8vw, 42px); margin-bottom: 16px}
   .portada .intro {font-size: 16px}
   header img {width: min(44vw, 185px)}
   .nav-link {text-align: right}
   .ejemplo output {font-size: clamp(30px, 9vw, 48px)}
+}
+
+footer {
+  max-width: 1240px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  border-top: 3px solid var(--gold);
+}
+.identidad, .contacto {
+  padding: clamp(28px, 5vw, 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+}
+.identidad {background: white; color: var(--navy)}
+.identidad img {display: block; width: min(250px, 100%); margin-bottom: 15px}
+.contacto {background: var(--navy)}
+.contacto h2 {color: white; font-size: clamp(26px, 3vw, 40px)}
+.boton.claro {background: white; color: var(--navy); border-radius: 8px}
+@media (max-width: 800px) {
+  footer {grid-template-columns: 1fr}
+  .contacto {grid-row: 1}
+  .identidad {align-items: center}
+  .portada {grid-template-columns: 1fr}
 }
