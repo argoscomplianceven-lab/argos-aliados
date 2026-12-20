@@ -10,7 +10,6 @@ header img{display:block;width:236px;height:auto}.nav-link{font-size:14px;text-d
 main{max-width:1240px;margin:auto;padding:0 clamp(22px,5vw,76px)}
 a{color:var(--navy);text-underline-offset:4px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 section{padding:clamp(56px,8vw,108px) 0}
-.portada{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.72fr);gap:clamp(46px,8vw,120px);align-items:center;min-height:640px}
 .eyebrow{margin:0 0 18px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;font-weight:600;color:var(--gold-ink)}
 h1,h2,h3,p{max-width:68ch}h1,h2{color:var(--navy);font-weight:600;letter-spacing:-.045em;line-height:1.12}
 h1{font-size:clamp(42px,6vw,74px);margin:0 0 26px}h2{font-size:clamp(32px,4.4vw,52px);margin:0 0 20px}
@@ -18,15 +17,6 @@ h3{font-size:22px;line-height:1.3;color:var(--navy);margin:0 0 12px}p{margin:0 0
 .intro{font-size:18px;color:var(--muted);max-width:58ch}
 .boton,button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:52px;padding:14px 20px;border:1px solid var(--navy);background:var(--navy);color:white;text-decoration:none;font:600 14px Poppins,sans-serif;cursor:pointer}
 .boton:hover,button:hover{background:var(--deep)}.microcopy{font-size:13px;color:var(--muted);margin-top:16px}
-.pieza-ingreso{background:var(--deep);color:white;min-height:420px;padding:36px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;position:relative}
-.pieza-ingreso img{width:min(100%,280px);margin-bottom:52px}.pieza-ingreso p{margin:0 0 4px;color:#f2f5f9;font-size:14px}
-.pieza-ingreso strong{font:500 clamp(80px,11vw,138px)/.95 Plex,monospace;letter-spacing:-.09em;color:white}
-.pieza-ingreso strong small{font-size:.48em;color:#d8b461;letter-spacing:-.06em}
-.pieza-ingreso>span{font-size:16px;color:#f2f5f9}
-.linea-oro{height:2px;width:100%;background:#b8892b;margin:0 0 20px}
-.tesis{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:33px 0;display:grid;grid-template-columns:34px 1fr;gap:24px;align-items:center}
-.tesis p{font:clamp(22px,3vw,34px)/1.4 var(--serif);color:var(--navy);margin:0;max-width:960px}
-.marca-corta{height:34px;width:6px;background:var(--gold)}
 .modelo .seccion-titulo{max-width:770px}.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,60px);margin:48px 0 24px}
 .pasos article{border-top:2px solid var(--navy);padding-top:16px}.paso{font:500 15px Plex,monospace;color:var(--gold-ink)}
 .pasos h3{margin-top:31px}.pasos p{color:var(--muted);font-size:15px}
@@ -64,7 +54,6 @@ footer{max-width:1240px;margin:auto;padding:22px clamp(22px,5vw,76px);display:fl
 @media(max-width:800px){
 header{padding:16px 21px}header img{width:185px}.nav-link{font-size:12px}
 main{padding:0 22px}.portada{grid-template-columns:1fr;gap:32px;min-height:auto;padding:54px 0}
-.pieza-ingreso{min-height:335px;padding:28px}.pieza-ingreso img{margin-bottom:34px;width:250px}
 .pasos,.economia-grid,.diagnostico{grid-template-columns:1fr;gap:34px}.pasos{margin-top:32px}
 .economia{margin:0 -22px;padding:54px 22px}.diagnostico-intro{position:static}
 .campos-dos,.opciones{grid-template-columns:1fr}.cierre{grid-template-columns:1fr;gap:25px;margin-left:-22px;margin-right:-22px;padding:44px 22px}
@@ -73,14 +62,6 @@ main{padding:0 22px}.portada{grid-template-columns:1fr;gap:32px;min-height:auto;
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* Jerarquía más editorial para la propuesta de ingreso recurrente. */
-.pieza-ingreso{min-height:390px;padding:clamp(30px,4vw,50px);justify-content:flex-end}
-.pieza-ingreso img{position:absolute;top:34px;left:clamp(30px,4vw,50px);width:min(72%,280px);margin:0}
-.pieza-ingreso .linea-oro{margin:0 0 27px;width:44px;height:3px;flex:none}
-.pieza-ingreso p{font-size:15px;margin-bottom:0;color:#f2f5f9}
-.pieza-ingreso strong{display:flex;align-items:flex-start;font-size:clamp(96px,12vw,148px);line-height:.9;letter-spacing:-.08em;margin:3px 0 12px}
-.pieza-ingreso strong small{font:600 36px/1 Poppins,sans-serif;letter-spacing:0;margin:13px 0 0 8px}
-.pieza-ingreso>span{font-size:16px;line-height:1.5}
-.pieza-ingreso::after{content:"INGRESO RECURRENTE";position:absolute;right:30px;bottom:32px;color:#cfdae4;font-size:10px;letter-spacing:.12em;writing-mode:vertical-rl}
 .cierre{grid-template-columns:190px 1fr}
 .cierre img{display:block;width:184px;height:auto}
 footer{align-items:center}
@@ -88,10 +69,70 @@ footer{align-items:center}
 .marca-pie img{display:block;width:175px;height:auto}
 footer span:nth-child(2){font-weight:600;color:var(--navy)}
 @media(max-width:800px){
-.pieza-ingreso{min-height:355px;padding:28px}
-.pieza-ingreso img{left:28px;top:29px;width:245px}
-.pieza-ingreso strong{font-size:112px}
-.pieza-ingreso::after{right:22px;bottom:26px}
 .cierre img{width:165px}
 .marca-pie img{width:150px}
+}
+.portada {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 6vw, 84px);
+  padding-block: clamp(48px, 6vw, 84px);
+  border-bottom: 1px solid var(--line);
+}
+.portada h1 {
+  font-size: clamp(38px, 4.65vw, 62px);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.portada .boton {border-radius: 8px; margin-top: 8px}
+.ejemplo {
+  background: var(--navy);
+  color: white;
+  border-radius: 14px;
+  padding: clamp(24px, 3.3vw, 44px);
+}
+.ejemplo h2 {
+  color: white;
+  font-size: 18px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  margin: 0;
+}
+.ejemplo output {
+  display: block;
+  font: 500 clamp(34px, 4.3vw, 58px)/1.3 Plex, monospace;
+  letter-spacing: -.04em;
+  margin: 6px 0 28px;
+}
+.selector, .escala {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.selector strong {font: 500 24px Plex, monospace}
+.ejemplo input {
+  accent-color: #e3bc70;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+  min-height: 38px;
+  background: transparent;
+}
+.escala {font: 500 14px Plex, monospace; color: #d9dfe7}
+.ejemplo p {
+  border-top: 1px solid #ffffff45;
+  padding-top: 20px;
+  margin: 24px 0 16px;
+  font-size: 15px;
+}
+.ejemplo a {color: white; font-size: 14px; font-weight: 600}
+@media (max-width: 800px) {
+  .portada, .cierre {grid-template-columns: minmax(0, 1fr)}
+  .portada {padding-block: 32px}
+  .portada h1 {font-size: clamp(30px, 8vw, 42px); margin-bottom: 16px}
+  .portada .intro {font-size: 16px}
+  header img {width: min(44vw, 185px)}
+  .nav-link {text-align: right}
+  .ejemplo output {font-size: clamp(30px, 9vw, 48px)}
 }

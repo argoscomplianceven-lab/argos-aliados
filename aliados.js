@@ -1,4 +1,4 @@
-﻿function enlazarCalculadora() {
+function enlazarCalculadora() {
   const ids = ["clientes", "mensualidad", "altas-seguros", "altas-otros"];
   const controles = ids.map(id => document.getElementById(id));
   const moneda = cantidad => new Intl.NumberFormat("es-VE", {
@@ -84,3 +84,16 @@ function enlazarFormulario() {
 }
 enlazarCalculadora();
 enlazarFormulario();
+
+const cantidad = document.getElementById("cantidad");
+const ingreso = document.getElementById("ingreso");
+const numero = document.getElementById("numero");
+
+function mostrarEjemplo() {
+  const clientes = cantidad.valueAsNumber;
+  numero.textContent = clientes;
+  ingreso.value = "US$ " + (clientes * 60).toLocaleString("es-VE");
+}
+
+cantidad.addEventListener("input", mostrarEjemplo);
+mostrarEjemplo();
