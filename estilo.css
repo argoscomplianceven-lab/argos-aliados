@@ -1,4 +1,4 @@
-﻿@font-face{font-family:Poppins;src:url(poppins-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(poppins-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Poppins;src:url(poppins-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:Plex;src:url(ibm-plex-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
 :root{--navy:#123650;--deep:#0a2138;--gold:#b8892b;--gold-ink:#70520e;--paper:#fff;--mist:#f2f5f9;--ink:#1d2937;--muted:#4d5b6a;--line:#d9dfe7;--serif:Georgia,'Times New Roman',serif}
@@ -71,3 +71,27 @@ main{padding:0 22px}.portada{grid-template-columns:1fr;gap:32px;min-height:auto;
 .cierre img{width:145px}footer{padding:20px 22px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Jerarquía más editorial para la propuesta de ingreso recurrente. */
+.pieza-ingreso{min-height:390px;padding:clamp(30px,4vw,50px);justify-content:flex-end}
+.pieza-ingreso img{position:absolute;top:34px;left:clamp(30px,4vw,50px);width:min(72%,280px);margin:0}
+.pieza-ingreso .linea-oro{margin:0 0 27px;width:44px;height:3px;flex:none}
+.pieza-ingreso p{font-size:15px;margin-bottom:0;color:#f2f5f9}
+.pieza-ingreso strong{display:flex;align-items:flex-start;font-size:clamp(96px,12vw,148px);line-height:.9;letter-spacing:-.08em;margin:3px 0 12px}
+.pieza-ingreso strong small{font:600 36px/1 Poppins,sans-serif;letter-spacing:0;margin:13px 0 0 8px}
+.pieza-ingreso>span{font-size:16px;line-height:1.5}
+.pieza-ingreso::after{content:"INGRESO RECURRENTE";position:absolute;right:30px;bottom:32px;color:#cfdae4;font-size:10px;letter-spacing:.12em;writing-mode:vertical-rl}
+.cierre{grid-template-columns:190px 1fr}
+.cierre img{display:block;width:184px;height:auto}
+footer{align-items:center}
+.marca-pie{display:inline-flex;align-items:center}
+.marca-pie img{display:block;width:175px;height:auto}
+footer span:nth-child(2){font-weight:600;color:var(--navy)}
+@media(max-width:800px){
+.pieza-ingreso{min-height:355px;padding:28px}
+.pieza-ingreso img{left:28px;top:29px;width:245px}
+.pieza-ingreso strong{font-size:112px}
+.pieza-ingreso::after{right:22px;bottom:26px}
+.cierre img{width:165px}
+.marca-pie img{width:150px}
+}
