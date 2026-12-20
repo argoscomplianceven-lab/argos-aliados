@@ -150,4 +150,47 @@ footer {
   .contacto {grid-row: 1}
   .identidad {align-items: center}
   .portada {grid-template-columns: 1fr}
+}.ver-video:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 0;
+  background: white;
+  color: var(--navy);
+  border: 0;
+  font-size: 15px;
+}
+.ver-video::before {
+  content: "";
+  border-block: 8px solid transparent;
+  border-left: 13px solid var(--gold-ink);
+}
+.ver-video:hover {text-decoration: underline; text-underline-offset: 4px}
+#video-argos {
+  padding: 0;
+  width: min(94vw, 440px);
+  border: 0;
+  border-radius: 12px;
+  background: var(--navy);
+  color: white;
+}
+#video-argos::backdrop {background: rgb(10 33 56 / 85%)}
+#video-argos form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  gap: 8px;
+  font-size: 14px;
+}
+#video-argos button {padding: 10px; text-decoration: underline}
+#video-argos video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 76vh;
+  max-height: 76dvh;
+  background: var(--deep);
+  object-fit: contain;
 }

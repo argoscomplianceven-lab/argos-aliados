@@ -97,3 +97,15 @@ function mostrarEjemplo() {
 
 cantidad.addEventListener("input", mostrarEjemplo);
 mostrarEjemplo();
+
+const ventanaVideo = document.getElementById("video-argos");
+const reproductor = ventanaVideo.querySelector("video");
+const abrirVideo = document.querySelector(".ver-video");
+abrirVideo.hidden = false;
+abrirVideo.addEventListener("click", () => {
+  ventanaVideo.showModal();
+  reproductor.play().catch(() => {
+    reproductor.focus();
+  });
+});
+ventanaVideo.addEventListener("close", () => reproductor.pause());

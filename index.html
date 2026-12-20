@@ -6,7 +6,7 @@
 <meta name="description" content="Conozca cómo convertirse en aliado comercial de Argos y generar ingresos mensuales recurrentes por cada empresa referida que mantenga activa su suscripción.">
 <title>Alianza comercial | Argos Compliance</title>
 <link rel="icon" href="assets/argos-escudo-favicon.svg">
-<link rel="stylesheet" href="estilo.css?v=pie3"><script defer src="aliados.js?v=ingresos2"></script>
+<link rel="stylesheet" href="estilo.css?v=video1"><script defer src="aliados.js?v=video1"></script>
 </head>
 <body>
 <header><a href="#inicio" aria-label="Argos Compliance, inicio"><img src="assets/argos-logo-horizontal.svg" alt="Argos Compliance"></a><a class="nav-link" href="#diagnostico">Explorar la alianza <span aria-hidden="true">↗</span></a></header>
@@ -14,8 +14,9 @@
 <section class="portada">
 <div class="portada-copy">
   <h1>Una recomendación puede darle ingresos cada mes.</h1>
-  <p class="intro">Como aliado comercial, usted nos presenta a una empresa que busca mejorar su debida diligencia. Argos se encarga de la venta, la capacitación y el soporte.</p>
-  <p>Mientras la empresa mantenga activa su suscripción, usted recibe el <b>30 % de la mensualidad antes de impuestos</b>.</p>
+  <p class="intro">Argos Compliance es una herramienta venezolana de debida diligencia. Ayuda a las empresas a consultar listas de sanciones y fuentes públicas sobre sus clientes, proveedores y empleados, y a conservar una constancia de cada revisión.</p>
+  <button class="ver-video" type="button" aria-haspopup="dialog" hidden>Ver cómo funciona Argos · 30 s</button>
+  <p>Como aliado comercial, usted nos presenta a una empresa. Si contrata Argos, recibe el <b>30 % de la mensualidad antes de impuestos</b> mientras la suscripción siga activa.</p>
   <a class="boton" href="#diagnostico">Quiero ser aliado comercial</a>
 </div>
 <aside class="ejemplo" aria-labelledby="titulo-ejemplo">
@@ -28,7 +29,7 @@
   <input id="cantidad" type="range" min="1" max="20" value="5">
   <div class="escala" aria-hidden="true"><span>1</span><span>20</span></div>
   <p>Con una mensualidad de US$ 200 antes de impuestos, cada cliente aporta <b>US$ 60 al mes</b>.</p>
-  <a href="#comisiones">Calcular tambión las instalaciones</a>
+  <a href="#comisiones">Calcular también las instalaciones</a>
 </aside>
 </section>
 <section class="modelo">
@@ -89,4 +90,14 @@
     <a class="boton claro" href="https://wa.me/584241250468?text=Quiero%20conversar%20sobre%20la%20alianza%20comercial%20con%20Argos">Converse con nosotros</a>
   </div>
 </footer>
+<dialog id="video-argos" aria-labelledby="titulo-video">
+  <form method="dialog">
+    <strong id="titulo-video">Cómo funciona Argos</strong>
+    <button type="submit" autofocus>Cerrar</button>
+  </form>
+  <video controls playsinline preload="none" aria-label="Ejemplo de consulta y constancia de Argos">
+    <source src="assets/que-es-argos.mp4" type="video/mp4">
+    <a href="assets/que-es-argos.mp4">Abrir el video</a>
+  </video>
+</dialog>
 </body></html>
