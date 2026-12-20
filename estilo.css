@@ -1,0 +1,40 @@
+﻿@font-face{font-family:Poppins;src:url(poppins-latin-400-normal.woff2)}
+@font-face{font-family:Poppins;src:url(poppins-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Plex;src:url(ibm-plex-mono-latin-500-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:auto;width:min(1100px,90%);font:16px/1.65 Poppins,sans-serif;color:#1d2937}
+header,footer{padding:24px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+header img{height:52px;max-width:53%}
+a,h1,h2,h3,dt{color:#123650;font-weight:600}
+section,footer{border-top:1px solid #d9dfe7}
+section{padding:clamp(40px,6vw,85px) 0}
+.portada,.panel,dl{display:grid;grid-template-columns:1.35fr 1fr;gap:6%;align-items:center}
+h1,h2{letter-spacing:-.035em;line-height:1.17;margin:18px 0 24px}
+h1{font-size:clamp(32px,4.2vw,56px)}
+h2{font-size:clamp(27px,3.6vw,43px);max-width:820px}
+p{max-width:720px}
+small{color:#7a5c14;font-weight:600}
+aside{background:#123650;color:white;padding:clamp(24px,4vw,46px);border-radius:12px}
+aside small{color:white}
+blockquote{margin:26px 0 18px;font-size:clamp(22px,2.1vw,30px);line-height:1.4}
+blockquote:before{content:"";display:block;width:55px;border-top:3px solid #b8892b;margin-bottom:24px}
+aside p{font-size:15px;color:#f2f5f9}
+.boton,button{display:inline-block;padding:14px 20px;background:#123650;border-radius:8px;color:white;text-decoration:none;margin-top:14px;font-size:15px}
+button{font:inherit;color:#123650;background:white;border:1px solid #123650;cursor:pointer;margin:0}
+a:hover,button:hover{text-decoration:underline}
+dl{grid-template-columns:1fr 3fr;gap:0;align-items:start}
+dt,dd{margin:0;padding:22px 0;border-bottom:1px solid #d9dfe7}
+.panel{margin:30px 0;grid-template-columns:1fr 1fr}
+input{display:block;width:100%;padding:10px 14px;font:20px Plex,monospace;border:1px solid #5d6a79;border-radius:8px;margin:8px 0 18px}
+strong,b{display:block;font:24px Plex,monospace;margin:6px 0 20px;overflow-wrap:anywhere}
+strong{font-size:clamp(28px,3vw,40px)}
+hr{border:0;border-top:1px solid #b8892b;margin:26px 0}
+.nota,footer,#tarifas{font-size:14px;color:#5d6a79}
+@media(max-width:760px){
+.portada,.panel,dl{display:block}
+aside{margin-top:30px}
+dt{border:0;padding-bottom:0}
+dd{padding-top:6px}
+header img{height:38px}
+header{font-size:13px}
+}
