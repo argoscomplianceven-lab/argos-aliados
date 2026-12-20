@@ -42,7 +42,6 @@ function enlazarFormulario() {
       organizacion: datos.get("organizacion").trim(),
       perfil: perfiles.map(campo => campo.value),
       sector: datos.get("sector"),
-      contactos: datos.get("contactos"),
       potencial: datos.get("potencial"),
       interes: datos.get("interes")
     };
@@ -55,8 +54,7 @@ function enlazarFormulario() {
       "Organización o actividad: " + (solicitud.organizacion || "No indicada"),
       "Perfil: " + solicitud.perfil.join(", "),
       "Sector: " + solicitud.sector,
-      "Contactos habituales: " + solicitud.contactos,
-      "Potenciales organizaciones: " + solicitud.potencial,
+      "Empresas que podría presentar en 90 días: " + solicitud.potencial,
       "Siguiente paso: " + solicitud.interes,
       "Consentimiento de seguimiento: Sí"
     ].join("\n");
@@ -97,15 +95,3 @@ function mostrarEjemplo() {
 
 cantidad.addEventListener("input", mostrarEjemplo);
 mostrarEjemplo();
-
-const ventanaVideo = document.getElementById("video-argos");
-const reproductor = ventanaVideo.querySelector("video");
-const abrirVideo = document.querySelector(".ver-video");
-abrirVideo.hidden = false;
-abrirVideo.addEventListener("click", () => {
-  ventanaVideo.showModal();
-  reproductor.play().catch(() => {
-    reproductor.focus();
-  });
-});
-ventanaVideo.addEventListener("close", () => reproductor.pause());

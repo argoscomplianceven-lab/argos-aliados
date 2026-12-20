@@ -27,7 +27,7 @@ h3{font-size:22px;line-height:1.3;color:var(--navy);margin:0 0 12px}p{margin:0 0
 table{border-collapse:collapse;width:100%;background:white}th,td{text-align:left;padding:15px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--navy);font-weight:600;background:#e7edf3}
 td:last-child{font:500 14px Plex,monospace;color:var(--navy)}
-.tabla-mensual{margin-top:36px}.tabla-mensual td{padding:13px 14px}
+
 .simulador{background:white;padding:clamp(23px,3vw,38px);border-top:3px solid var(--navy)}
 .simulador>p{color:var(--muted);font-size:14px}
 .simulador label{display:block;margin:19px 0;font-size:13px;line-height:1.45;font-weight:600;color:var(--navy)}
@@ -150,47 +150,22 @@ footer {
   .contacto {grid-row: 1}
   .identidad {align-items: center}
   .portada {grid-template-columns: 1fr}
-}.ver-video:not([hidden]) {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-  padding: 0;
-  background: white;
-  color: var(--navy);
-  border: 0;
-  font-size: 15px;
 }
-.ver-video::before {
-  content: "";
-  border-block: 8px solid transparent;
-  border-left: 13px solid var(--gold-ink);
-}
-.ver-video:hover {text-decoration: underline; text-underline-offset: 4px}
-#video-argos {
-  padding: 0;
-  width: min(94vw, 440px);
-  border: 0;
-  border-radius: 12px;
-  background: var(--navy);
-  color: white;
-}
-#video-argos::backdrop {background: rgb(10 33 56 / 85%)}
-#video-argos form {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 16px;
-  gap: 8px;
-  font-size: 14px;
-}
-#video-argos button {padding: 10px; text-decoration: underline}
-#video-argos video {
+
+.video-argos {
   display: block;
-  width: 100%;
+  justify-self: center;
+  width: min(100%, 350px, 40vh);
   aspect-ratio: 9 / 16;
-  max-height: 76vh;
-  max-height: 76dvh;
-  background: var(--deep);
-  object-fit: contain;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: white;
+}
+.ejemplo {margin-top: 32px}
+@media (max-width: 800px) {
+  .video-argos {
+    grid-row: 1;
+    width: min(100%, 32svh, 310px);
+  }
+  .portada {padding-top: 18px; gap: 24px}
 }

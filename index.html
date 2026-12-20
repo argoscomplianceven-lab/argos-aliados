@@ -6,7 +6,7 @@
 <meta name="description" content="Conozca cómo convertirse en aliado comercial de Argos y generar ingresos mensuales recurrentes por cada empresa referida que mantenga activa su suscripción.">
 <title>Alianza comercial | Argos Compliance</title>
 <link rel="icon" href="assets/argos-escudo-favicon.svg">
-<link rel="stylesheet" href="estilo.css?v=video1"><script defer src="aliados.js?v=video1"></script>
+<link rel="stylesheet" href="estilo.css?v=video2"><script defer src="aliados.js?v=video2"></script>
 </head>
 <body>
 <header><a href="#inicio" aria-label="Argos Compliance, inicio"><img src="assets/argos-logo-horizontal.svg" alt="Argos Compliance"></a><a class="nav-link" href="#diagnostico">Explorar la alianza <span aria-hidden="true">↗</span></a></header>
@@ -15,10 +15,30 @@
 <div class="portada-copy">
   <h1>Una recomendación puede darle ingresos cada mes.</h1>
   <p class="intro">Argos Compliance es una herramienta venezolana de debida diligencia. Ayuda a las empresas a consultar listas de sanciones y fuentes públicas sobre sus clientes, proveedores y empleados, y a conservar una constancia de cada revisión.</p>
-  <button class="ver-video" type="button" aria-haspopup="dialog" hidden>Ver cómo funciona Argos · 30 s</button>
   <p>Como aliado comercial, usted nos presenta a una empresa. Si contrata Argos, recibe el <b>30 % de la mensualidad antes de impuestos</b> mientras la suscripción siga activa.</p>
   <a class="boton" href="#diagnostico">Quiero ser aliado comercial</a>
 </div>
+<video class="video-argos" autoplay muted controls playsinline
+       poster="assets/portada-video.jpg" aria-label="Cómo funciona Argos en 30 segundos">
+  <source src="assets/que-es-argos.mp4" type="video/mp4">
+  <a href="assets/que-es-argos.mp4">Ver cómo funciona Argos</a>
+</video>
+</section>
+<section class="modelo">
+<div class="seccion-titulo"><p class="eyebrow">Una alianza sencilla</p><h2>La relación continúa después de la presentación.</h2></div>
+<div class="pasos">
+<article><h3>Presente una empresa</h3><p>Conecte a Argos con una organización de su red que quiera mejorar su proceso de debida diligencia.</p></article>
+<article><h3>Argos acompaña la venta</h3><p>Hacemos la demostración, preparamos la propuesta y apoyamos la puesta en marcha.</p></article>
+<article><h3>Reciba su participación mensual</h3><p>Por cada US$ 200 facturados antes de impuestos, le corresponden US$ 60 mientras el cliente siga activo.</p></article>
+</div>
+<p class="nota">Una referencia no exige que usted implemente el sistema ni que atienda las consultas. Argos conserva la relación de servicio con el cliente.</p>
+</section>
+<section class="economia" id="comisiones">
+<div class="economia-cabecera"><p class="eyebrow">Ingresos que se acumulan</p><h2>Una cartera activa puede producir cada mes.</h2><p>La suscripción del cliente es la base del ingreso recurrente. Las instalaciones de nuevos clientes agregan un pago por única vez.</p></div>
+<div class="economia-grid">
+<div>
+<table><thead><tr><th>Al contratar</th><th>Por instalación</th></tr></thead><tbody><tr><td>Compañías de Seguros</td><td>US$300</td></tr><tr><td>Resto de sujetos obligados</td><td>US$150</td></tr></tbody></table>
+<p class="nota">Por cada cliente nuevo, según el tipo de organización.</p>
 <aside class="ejemplo" aria-labelledby="titulo-ejemplo">
   <h2 id="titulo-ejemplo">Su ingreso mensual estimado</h2>
   <output id="ingreso" for="cantidad">US$ 300</output>
@@ -29,25 +49,8 @@
   <input id="cantidad" type="range" min="1" max="20" value="5">
   <div class="escala" aria-hidden="true"><span>1</span><span>20</span></div>
   <p>Con una mensualidad de US$ 200 antes de impuestos, cada cliente aporta <b>US$ 60 al mes</b>.</p>
-  <a href="#comisiones">Calcular también las instalaciones</a>
+  <a href="#clientes">Calcular también las instalaciones</a>
 </aside>
-</section>
-<section class="modelo">
-<div class="seccion-titulo"><p class="eyebrow">Una alianza sencilla</p><h2>La relación continúa después de la presentación.</h2></div>
-<div class="pasos">
-<article><h3>Presente una empresa</h3><p>Conecte a Argos con una organización de su red que quiera mejorar su proceso de debida diligencia.</p></article>
-<article><h3>Argos acompaña la venta</h3><p>Hacemos la demostración, preparamos la propuesta y apoyamos la puesta en marcha.</p></article>
-<article><h3>Reciba su comisión mensual</h3><p>Por cada suscripción activa, recibe su participación mensual según el importe facturado.</p></article>
-</div>
-<p class="nota">Una referencia no exige que usted implemente el sistema ni que atienda las consultas. Argos conserva la relación de servicio con el cliente.</p>
-</section>
-<section class="economia" id="comisiones">
-<div class="economia-cabecera"><p class="eyebrow">Ingresos que se acumulan</p><h2>Una cartera activa puede producir cada mes.</h2><p>La suscripción del cliente es la base del ingreso recurrente. Las instalaciones de nuevos clientes agregan un pago por única vez.</p></div>
-<div class="economia-grid">
-<div>
-<table><thead><tr><th>Al contratar</th><th>Por instalación</th></tr></thead><tbody><tr><td>Compañías de Seguros</td><td>US$300</td></tr><tr><td>Resto de sujetos obligados</td><td>US$150</td></tr></tbody></table>
-<p class="nota">Por cada cliente nuevo, según el tipo de organización.</p>
-<table class="tabla-mensual"><thead><tr><th>Con 30 % de participación</th><th>Ingreso al mes</th></tr></thead><tbody><tr><td>1 suscripción de US$200</td><td>US$60</td></tr><tr><td>5 suscripciones</td><td>US$300</td></tr><tr><td>10 suscripciones</td><td>US$600</td></tr><tr><td>20 suscripciones</td><td>US$1.200</td></tr></tbody></table>
 </div>
 <div class="simulador">
 <h3>Calcule su cartera</h3><p>Pruebe cuántos ingresos recurrentes podrían representar sus relaciones.</p>
@@ -55,22 +58,22 @@
 <label>Mensualidad por cliente, antes de impuestos<input id="mensualidad" type="number" min="0" max="100000" value="200" step="10"></label>
 <label>Nuevas instalaciones en Compañías de Seguros durante el primer año<input id="altas-seguros" type="number" min="0" max="999" value="0"></label>
 <label>Otros clientes nuevos durante los primeros 12 meses<input id="altas-otros" type="number" min="0" max="999" value="5"></label>
-<div class="resultados"><p>Ingreso recurrente mensual<strong id="comision-mes">—</strong></p><p>12 meses con esa cartera<strong id="comision-anual">—</strong></p><p>Pagos por instalaciones<strong id="comision-altas">—</strong></p><p class="total">Total ilustrativo del primer año<strong id="comision-total">—</strong></p></div>
+<div class="resultados"><p>Ingreso recurrente mensual<strong id="comision-mes">—</strong></p><p>12 meses con esa cartera<strong id="comision-anual">—</strong></p><p>Ingresos por instalación<strong id="comision-altas">—</strong></p><p class="total">Total ilustrativo del primer año<strong id="comision-total">—</strong></p></div>
 <p class="nota">Estimación bruta. Supone que la cartera está activa durante doce meses, que la tarifa se mantiene y que los clientes pagan. Los pagos por instalación se generan una vez. El resultado no constituye una promesa de ingresos.</p>
 </div>
 </div>
 <p class="nota condiciones">La participación mensual equivale al 30 % de la facturación del cliente antes de impuestos. Se mantiene mientras esté activa la suscripción del cliente referido, sujeta al acuerdo comercial y a la recaudación efectiva.</p>
 </section>
 <section class="diagnostico" id="diagnostico">
-<div class="diagnostico-intro"><p class="eyebrow">Conversemos sobre su red</p><h2>¿Cuántas empresas podrían escuchar su recomendación?</h2><p>Queremos conocer su experiencia, dónde trabaja y las empresas con las que se relaciona. Con sus respuestas podremos conversar sobre la alianza y cómo iniciar.</p><div class="nota lateral">El diagnóstico estima oportunidades. No implica compromiso para usted ni para las empresas que mencione de forma general.</div></div>
+<div class="diagnostico-intro"><p class="eyebrow">Conversemos sobre su red</p><h2>¿A quiénes podría presentarles Argos?</h2><p>Queremos conocer su experiencia, dónde trabaja y las empresas con las que se relaciona. Con sus respuestas podremos conversar sobre la alianza y cómo iniciar.</p><div class="nota lateral">El diagnóstico estima oportunidades. No implica compromiso para usted ni para las empresas que mencione de forma general.</div></div>
 <form id="perfil" action="https://argoscomplianceven-lab.github.io/argos-diagnostico/" method="get">
 <div class="campos-dos"><label>Nombre y apellido<input name="nombre" autocomplete="name" required maxlength="120"></label><label>Correo profesional<input name="correo" type="email" autocomplete="email" required maxlength="160"></label></div>
 <div class="campos-dos"><label>Teléfono / WhatsApp<input name="telefono" type="tel" autocomplete="tel" required maxlength="32"></label><label>Organización o actividad<input name="organizacion" autocomplete="organization" maxlength="140"></label></div>
 <fieldset><legend>¿Cuál es su experiencia profesional?</legend><div class="opciones">
 <label><input type="checkbox" name="perfil" value="ruf">Tengo RUF</label><label><input type="checkbox" name="perfil" value="oficial">Soy oficial de cumplimiento</label><label><input type="checkbox" name="perfil" value="docente">Soy profesor o formador</label><label><input type="checkbox" name="perfil" value="consultor">Asesoro empresas</label><label><input type="checkbox" name="perfil" value="directivo">Trabajo como directivo o propietario</label><label><input type="checkbox" name="perfil" value="otro">Otro perfil</label>
 </div></fieldset>
-<div class="campos-dos"><label>Sector donde tiene más relaciones<select name="sector" required><option value="">Seleccione</option><option>Seguros y reaseguros</option><option>Turismo</option><option>Inmobiliario</option><option>Cajas de ahorro</option><option>Varios sectores</option><option>Otro</option></select></label><label>Con quién suele relacionarse<select name="contactos" required><option value="">Seleccione</option><option>Oficiales de cumplimiento</option><option>Dueños, socios o directores</option><option>Con ambos perfiles</option><option>Principalmente otros profesionales</option></select></label></div>
-<div class="campos-dos"><label>¿Cuántas organizaciones podrían conversar en 3 meses?<select name="potencial" required><option value="">Seleccione</option><option>1–2</option><option>3–5</option><option>6–10</option><option>11–20</option><option>Más de 20</option><option>Aún no lo sé</option></select></label><label>¿Qué siguiente paso prefiere?<select name="interes" required><option value="">Seleccione</option><option>Conversar sobre condiciones</option><option>Conocer Argos y ver una demostración</option><option>Seguir explorando</option></select></label></div>
+<label>Sector donde tiene más relaciones<select name="sector" required><option value="">Seleccione</option><option>Seguros y reaseguros</option><option>Turismo</option><option>Inmobiliario</option><option>Cajas de ahorro</option><option>Varios sectores</option><option>Otro</option></select></label>
+<div class="campos-dos"><label>¿Cuántas empresas podría presentar a Argos en los próximos 90 días?<select name="potencial" required><option value="">Seleccione</option><option>1–2</option><option>3–5</option><option>6–10</option><option>11–20</option><option>Más de 20</option><option>Aún no lo sé</option></select></label><label>¿Qué siguiente paso prefiere?<select name="interes" required><option value="">Seleccione</option><option>Conversar sobre condiciones</option><option>Conocer Argos y ver una demostración</option></select></label></div>
 <label class="consentimiento"><input type="checkbox" name="consentimiento" required><span>Acepto que Argos me contacte para dar seguimiento a este diagnóstico. Utilizará mis datos para atender esta solicitud.</span></label>
 <label class="trampa" aria-hidden="true">Dejar vacío<input name="sitio-web" tabindex="-1" autocomplete="off"></label>
 <button class="boton" type="submit">Enviar mi diagnóstico <span aria-hidden="true">↗</span></button>
@@ -90,14 +93,4 @@
     <a class="boton claro" href="https://wa.me/584241250468?text=Quiero%20conversar%20sobre%20la%20alianza%20comercial%20con%20Argos">Converse con nosotros</a>
   </div>
 </footer>
-<dialog id="video-argos" aria-labelledby="titulo-video">
-  <form method="dialog">
-    <strong id="titulo-video">Cómo funciona Argos</strong>
-    <button type="submit" autofocus>Cerrar</button>
-  </form>
-  <video controls playsinline preload="none" aria-label="Ejemplo de consulta y constancia de Argos">
-    <source src="assets/que-es-argos.mp4" type="video/mp4">
-    <a href="assets/que-es-argos.mp4">Abrir el video</a>
-  </video>
-</dialog>
 </body></html>
